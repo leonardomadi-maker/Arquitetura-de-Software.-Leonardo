@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    networks:
+      - pub-sub-network
+
+  fraud-service:
+    build:
+      context: ./fraud_services
+      dockerfile: dockerfile
+    container_name: fraud-service
+    depends_on:
+      - rabbitmq
+    environment:
+      - RABBITMQ_URL=amqp://rabbitmq
+    networks:
+      - pub-sub-network
+    restart: unless-stopped
+
+  inventory-service:
+    build:
+      context: ./inventory_services
+      dockerfile: dockerfile
+    container_name: inventory-service
+    depends_on:
+      - rabbitmq
+    environment:
+      - RABBITMQ_URL=amqp://rabbitmq
+    networks:
+      - pub-sub-network
+    restart: unless-stopped
+
+networks:
+  pub-sub-network:
+    driver: bridge
+

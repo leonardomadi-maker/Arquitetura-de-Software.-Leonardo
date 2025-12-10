@@ -1,0 +1,13 @@
+{
+  "name": "inventory-service",
+  "version": "1.0.0",
+  "description": "Serviço de gerenciamento de inventário",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "amqplib": "^0.10.3"
+  }
+}
+

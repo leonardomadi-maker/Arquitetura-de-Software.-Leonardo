@@ -1,0 +1,13 @@
+{
+  "name": "fraud-service",
+  "version": "1.0.0",
+  "description": "Serviço de verificação de fraude para pedidos",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "amqplib": "^0.10.3"
+  }
+}
+
