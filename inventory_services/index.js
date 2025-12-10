@@ -1,5 +1,6 @@
 const amqp = require("amqplib");
 
+
 async function start() {
     let retries = 5;
     let connection;
